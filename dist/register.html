@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account - TemplateVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0F19;--bg-elevated:#111827;--card:rgba(17,24,39,0.7);
+  --border:rgba(255,255,255,0.08);--border-hover:rgba(255,255,255,0.15);
+  --text:#F1F5F9;--text-muted:#94A3B8;--text-dim:#64748B;
+  --primary:#1E293B;--primary-hover:#334155;--accent:#DC2626;--accent-hover:#B91C1C;
+  --success:#22C55E;--error:#EF4444;
+  --radius:16px;--radius-sm:12px;--radius-xs:8px;
+  --shadow:0 25px 50px -12px rgba(0,0,0,0.5);
+  --transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;line-height:1.6}
+
+/* Animated background mesh */
+.bg-mesh{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg-mesh::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 20% 50%,rgba(220,38,38,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(30,41,59,0.15) 0%,transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(220,38,38,0.05) 0%,transparent 40%);animation:meshMove 20s ease-in-out infinite}
+@keyframes meshMove{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(30px,-30px) rotate(1deg)}66%{transform:translate(-20px,20px) rotate(-1deg)}}
+
+/* Floating particles */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;background:rgba(220,38,38,0.4);border-radius:50%;animation:float 8s ease-in-out infinite}
+.particle:nth-child(1){top:20%;left:10%;animation-delay:0s;animation-duration:10s}
+.particle:nth-child(2){top:60%;left:80%;animation-delay:2s;animation-duration:12s}
+.particle:nth-child(3){top:40%;left:60%;animation-delay:4s;animation-duration:9s}
+.particle:nth-child(4){top:80%;left:30%;animation-delay:1s;animation-duration:11s}
+.particle:nth-child(5){top:10%;left:70%;animation-delay:3s;animation-duration:13s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);opacity:0.4}50%{transform:translateY(-40px) scale(1.5);opacity:0.8}}
+
+/* Main container */
+.container{position:relative;z-index:1;width:100%;max-width:1200px;padding:24px;display:grid;grid-template-columns:1fr 480px;gap:64px;align-items:center;min-height:100vh}
+
+/* Left side - Brand */
+.brand-side{animation:fadeInLeft 0.8s cubic-bezier(0.4,0,0.2,1) forwards;opacity:0}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+.brand-logo{display:flex;align-items:center;gap:12px;margin-bottom:48px}
+.brand-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--accent),#991B1B);display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:800}
+.brand-name{font-size:1.5rem;font-weight:700;letter-spacing:-0.02em}
+.brand-tagline{font-size:3rem;font-weight:800;line-height:1.1;margin-bottom:24px;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--text) 60%,var(--text-muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-desc{font-size:1.125rem;color:var(--text-muted);max-width:440px;margin-bottom:48px;line-height:1.7}
+.features{list-style:none}
+.features li{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--text-muted);font-size:0.9375rem}
+.features li::before{content:'\2713';width:24px;height:24px;border-radius:50%;background:rgba(34,197,94,0.15);color:var(--success);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0}
+
+/* Right side - Form card */
+.form-side{animation:fadeInUp 0.8s cubic-bezier(0.4,0,0.2,1) 0.2s forwards;opacity:0}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:48px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent)}
+.card-title{font-size:1.75rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.02em}
+.card-subtitle{color:var(--text-muted);font-size:0.9375rem;margin-bottom:32px}
+
+/* OAuth buttons */
+.oauth-grid{display:grid;gap:12px;margin-bottom:24px}
+.oauth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text);font-family:inherit;font-size:0.9375rem;font-weight:500;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden}
+.oauth-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);transform:translateX(-100%);transition:transform 0.5s}
+.oauth-btn:hover::before{transform:translateX(100%)}
+.oauth-btn:hover{border-color:var(--border-hover);transform:translateY(-1px)}
+.oauth-btn:active{transform:translateY(0)}
+.oauth-btn svg{width:20px;height:20px}
+
+/* Divider */
+.divider{display:flex;align-items:center;gap:16px;margin:24px 0;color:var(--text-dim);font-size:0.875rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Form inputs */
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:0.875rem;font-weight:500;margin-bottom:8px;color:var(--text-muted)}
+.form-input{width:100%;padding:14px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--text);font-family:inherit;font-size:0.9375rem;transition:var(--transition);outline:none}
+.form-input::placeholder{color:var(--text-dim)}
+.form-input:focus{border-color:var(--accent);background:rgba(220,38,38,0.03);box-shadow:0 0 0 3px rgba(220,38,38,0.1)}
+.form-input:hover{border-color:var(--border-hover)}
+.form-input.error{border-color:var(--error);background:rgba(239,68,68,0.03)}
+
+/* Password strength */
+.strength-bar{height:4px;border-radius:2px;background:var(--border);margin-top:8px;overflow:hidden}
+.strength-fill{height:100%;width:0%;transition:all 0.3s;border-radius:2px}
+.strength-fill.weak{background:var(--error);width:33%}
+.strength-fill.medium{background:#F59E0B;width:66%}
+.strength-fill.strong{background:var(--success);width:100%}
+.strength-text{font-size:0.75rem;margin-top:4px;color:var(--text-dim)}
+
+/* Submit button */
+.submit-btn{width:100%;padding:16px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:#fff;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;letter-spacing:0.01em}
+.submit-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%)}
+.submit-btn:hover::after{transform:translateX(100%);transition:transform 0.6s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -10px rgba(220,38,38,0.4)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+
+/* Login link */
+.login-link{text-align:center;margin-top:24px;color:var(--text-muted);font-size:0.9375rem}
+.login-link a{color:var(--accent);text-decoration:none;font-weight:500;transition:var(--transition)}
+.login-link a:hover{color:var(--accent-hover);text-decoration:underline}
+
+/* Toast */
+.toast{position:fixed;top:24px;right:24px;padding:16px 24px;border-radius:var(--radius-sm);color:#fff;font-weight:500;z-index:10000;transform:translateX(150%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1)}
+.toast.show{transform:translateX(0)}
+.toast.error{background:rgba(239,68,68,0.9)}
+.toast.success{background:rgba(34,197,94,0.9)}
+
+/* Responsive */
+@media(max-width:1024px){.container{grid-template-columns:1fr;max-width:480px}.brand-side{display:none}}
+@media(max-width:480px){.card{padding:32px 24px}.brand-tagline{font-size:2rem}}
+
+/* Loading spinner */
+.spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;display:inline-block;vertical-align:middle;margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="particles">
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div>
+</div>
+
+<div class="container">
+  <div class="brand-side">
+    <div class="brand-logo">
+      <div class="brand-icon">TV</div>
+      <div class="brand-name">TemplateVault</div>
+    </div>
+    <h1 class="brand-tagline">Start Building<br>Your Next Project</h1>
+    <p class="brand-desc">Join thousands of developers who trust TemplateVault for premium, production-ready templates.</p>
+    <ul class="features">
+      <li>Lifetime access to all templates</li>
+      <li>Free updates and new releases</li>
+      <li>Commercial license included</li>
+      <li>Priority support</li>
+    </ul>
+  </div>
+
+  <div class="form-side">
+    <div class="card">
+      <h2 class="card-title">Create your account</h2>
+      <p class="card-subtitle">Get started with TemplateVault today</p>
+
+      <div class="oauth-grid">
+        <button class="oauth-btn google" onclick="oauthGoogle()">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="oauth-btn github" onclick="oauthGitHub()">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          Continue with GitHub
+        </button>
+      </div>
+
+      <div class="divider">or sign up with email</div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="displayName" placeholder="John Doe" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="username" placeholder="johndoe" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="email" placeholder="john@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="password" placeholder="Create a strong password" required autocomplete="new-password" oninput="checkStrength(this.value)">
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-text" id="strengthText"></div>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Create Account</button>
+      </form>
+
+      <p class="login-link">Already have an account? <a href="/login.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = '/api';
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + (type || 'error');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+function setLoading(btn, loading) {
+  if (loading) {
+    btn.disabled = true;
+    btn.innerHTML = 'Creating account...<span class="spinner"></span>';
+  } else {
+    btn.disabled = false;
+    btn.textContent = 'Create Account';
+  }
+}
+
+function checkStrength(pw) {
+  const fill = document.getElementById('strengthFill');
+  const text = document.getElementById('strengthText');
+  if (!pw) { fill.className = 'strength-fill'; text.textContent = ''; return; }
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const classes = ['weak', 'weak', 'medium', 'strong', 'strong'];
+  const labels = ['Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+  fill.className = 'strength-fill ' + classes[score];
+  text.textContent = labels[score];
+  text.style.color = score < 2 ? '#EF4444' : score < 3 ? '#F59E0B' : '#22C55E';
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  setLoading(btn, true);
+  try {
+    const res = await fetch(API_BASE + '/auth/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('username').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        display_name: document.getElementById('displayName').value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Registration failed');
+    localStorage.setItem('tv_token', data.token);
+    localStorage.setItem('tv_user', JSON.stringify(data.user));
+    showToast('Account created! Welcome, ' + data.user.display_name, 'success');
+    setTimeout(() => location.href = '/', 1200);
+  } catch (err) {
+    showToast(err.message, 'error');
+    setLoading(btn, false);
+  }
+}
+
+function oauthGoogle() {
+  fetch(API_BASE + '/auth/oauth-config')
+    .then(r => r.json())
+    .then(cfg => {
+      if (!cfg.google_enabled) { showToast('Google OAuth not configured', 'error'); return; }
+      if (typeof google !== 'undefined' && google.accounts) {
+        google.accounts.id.initialize({ client_id: cfg.google_client_id, callback: handleGoogleCredentialResponse });
+        google.accounts.id.prompt();
+      } else { showToast('Please add Google Sign-In script', 'error'); }
+    });
+}
+function handleGoogleCredentialResponse(response) {
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  fetch(API_BASE + '/auth/oauth/google', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ email: payload.email, display_name: payload.name, photo_url: payload.picture })
+  })
+  .then(r => r.json()).then(data => {
+    if (data.error) throw new Error(data.error);
+    localStorage.setItem('tv_token', data.token);
+    localStorage.setItem('tv_user', JSON.stringify(data.user));
+    showToast('Welcome, ' + data.user.display_name + '!', 'success');
+    setTimeout(() => location.href = '/', 800);
+  }).catch(err => showToast(err.message, 'error'));
+}
+function oauthGitHub() {
+  fetch(API_BASE + '/auth/oauth-config')
+    .then(r => r.json())
+    .then(cfg => {
+      if (!cfg.github_enabled) { showToast('GitHub OAuth not configured', 'error'); return; }
+      const redirectUri = location.origin + '/oauth/github/callback';
+      const state = btoa(Math.random().toString(36)).substring(0, 16);
+      localStorage.setItem('oauth_state', state);
+      location.href = 'https://github.com/login/oauth/authorize?client_id=' + cfg.github_client_id + '&redirect_uri=' + encodeURIComponent(redirectUri) + '&scope=user:email&state=' + state;
+    });
+}
+
+// Load Google script if configured
+fetch(API_BASE + '/auth/oauth-config')
+  .then(r => r.json())
+  .then(cfg => {
+    if (cfg.google_enabled && cfg.google_client_id) {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true; script.defer = true;
+      document.head.appendChild(script);
+    }
+  });
+
+// Check if already logged in
+const token = localStorage.getItem('tv_token');
+if (token) {
+  fetch(API_BASE + '/auth/me', {headers: {'Authorization': 'Bearer ' + token}})
+    .then(r => { if (r.ok) location.href = '/'; });
+}
+</script>
+</body>
+</html>

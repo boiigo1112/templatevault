@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ - TemplateVault</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0F19;--card:rgba(17,24,39,0.6);--border:rgba(255,255,255,0.06);--text:#F8FAFC;--text-muted:#94A3B8;--text-dim:#64748B;--accent:#DC2626;--radius:20px;--radius-sm:12px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 30% 20%,rgba(220,38,38,0.06) 0%,transparent 50%)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;background:rgba(11,15,25,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-icon{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#991B1B);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff}
+.brand-name{font-size:1.25rem;font-weight:700;color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{padding:10px 16px;border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:0.9375rem;font-weight:500;transition:var(--transition)}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.container{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:120px 32px 80px}
+.page-title{font-size:2.5rem;font-weight:800;margin-bottom:16px;letter-spacing:-0.03em}
+.page-subtitle{color:var(--text-muted);font-size:1.125rem;margin-bottom:48px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;overflow:hidden;transition:var(--transition)}
+.faq-item:hover{border-color:var(--border-hover)}
+.faq-q{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:1rem}
+.faq-q:hover{color:var(--accent)}
+.faq-icon{transition:transform 0.3s;color:var(--text-dim)}
+.faq-item.open .faq-icon{transform:rotate(180deg)}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:all 0.3s ease}
+.faq-item.open .faq-a{padding:0 24px 20px;max-height:200px}
+.faq-a p{color:var(--text-muted);font-size:0.9375rem;line-height:1.7}
+.footer{position:relative;z-index:1;padding:48px 32px;border-top:1px solid var(--border);max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-copy{color:var(--text-dim);font-size:0.875rem}
+.footer-links{display:flex;gap:24px}
+.footer-links a{color:var(--text-muted);text-decoration:none;font-size:0.875rem;transition:var(--transition)}
+.footer-links a:hover{color:var(--text)}
+@media(max-width:768px){.container{padding:100px 20px 60px}.page-title{font-size:1.75rem}.footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<nav class="navbar"><div class="navbar-inner"><a href="/" class="brand"><div class="brand-icon">TV</div><div class="brand-name">TemplateVault</div></a><div class="nav-links"><a href="/" class="nav-link">Home</a><a href="/contact.html" class="nav-link">Contact</a></div></div></nav>
+<div class="container">
+<h1 class="page-title">Frequently Asked Questions</h1>
+<p class="page-subtitle">Find answers to common questions about TemplateVault</p>
+<div id="faq">
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What do I get when I purchase a template?<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>You get full access to the template source code, all components, documentation, and lifetime free updates for that template.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I use templates for commercial projects?<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>Yes, all templates come with a commercial license allowing use in unlimited personal and client projects.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I download my purchased templates?<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>After payment is confirmed, go to your Orders page and click the Download button next to each template.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept?<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>We currently accept PromptPay for Thai customers. More payment methods will be added soon.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer refunds?<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>Due to the digital nature of our products, all sales are final. Refunds are only provided if the product is defective.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I get support?<svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>Contact us via the Contact page or email support@templatevault.com. We typically respond within 24 hours.</p></div></div>
+</div>
+</div>
+<footer class="footer"><div class="footer-copy">&copy; 2026 TemplateVault. All rights reserved.</div><div class="footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></div></footer>
+<script>
+function toggleFaq(el){const item=el.parentElement;const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');}
+</script>
+</body>
+</html>

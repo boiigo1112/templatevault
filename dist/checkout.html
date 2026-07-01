@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - TemplateVault</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0F19;--card:rgba(17,24,39,0.6);--border:rgba(255,255,255,0.06);--border-hover:rgba(255,255,255,0.12);--text:#F8FAFC;--text-muted:#94A3B8;--text-dim:#64748B;--accent:#DC2626;--accent-hover:#B91C1C;--success:#22C55E;--radius:20px;--radius-sm:12px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 30% 20%,rgba(220,38,38,0.06) 0%,transparent 50%)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;background:rgba(11,15,25,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-icon{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#991B1B);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff}
+.brand-name{font-size:1.25rem;font-weight:700;color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{padding:10px 16px;border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:0.9375rem;font-weight:500;transition:var(--transition)}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.container{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:120px 32px 80px}
+.page-title{font-size:2.5rem;font-weight:800;margin-bottom:48px;letter-spacing:-0.03em}
+.checkout-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;backdrop-filter:blur(12px);margin-bottom:24px}
+.card-title{font-size:1.25rem;font-weight:700;margin-bottom:20px}
+.summary-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.summary-item:last-child{border-bottom:none}
+.summary-name{color:var(--text-muted)}
+.summary-price{font-weight:600}
+.summary-total{display:flex;justify-content:space-between;align-items:center;padding:20px 0;margin-top:8px;border-top:2px solid var(--border)}
+.total-label{font-size:1.125rem;font-weight:600}
+.total-price{font-size:1.75rem;font-weight:800;color:var(--text)}
+.payment-method{display:flex;gap:16px;margin-bottom:24px}
+.payment-option{flex:1;padding:20px;border-radius:var(--radius-sm);border:2px solid var(--border);background:transparent;color:var(--text);font-family:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:var(--transition);text-align:center}
+.payment-option:hover{border-color:var(--border-hover)}
+.payment-option.selected{border-color:var(--accent);background:rgba(220,38,38,0.05)}
+.payment-option .icon{font-size:2rem;margin-bottom:8px;display:block}
+.promptpay-details{text-align:center;padding:32px;background:rgba(220,38,38,0.03);border-radius:var(--radius-sm);border:1px dashed var(--border);margin-bottom:24px}
+.qr-placeholder{width:180px;height:180px;margin:0 auto 20px;background:var(--card);border:2px dashed var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:0.875rem}
+.account-num{font-size:1.5rem;font-weight:800;margin:12px 0;letter-spacing:2px}
+.copy-btn{padding:10px 20px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:inherit;font-size:0.875rem;font-weight:500;cursor:pointer;transition:var(--transition);margin-top:12px}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.confirm-btn{width:100%;padding:18px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:#fff;font-family:inherit;font-size:1.125rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.confirm-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px -8px rgba(220,38,38,0.4)}
+.confirm-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.success{text-align:center;padding:80px 32px}
+.success-icon{font-size:5rem;margin-bottom:24px}
+.success-title{font-size:2rem;font-weight:800;margin-bottom:12px}
+.success-desc{color:var(--text-muted);margin-bottom:32px;font-size:1.125rem}
+.btn-primary{padding:16px 32px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:#fff;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px -8px rgba(220,38,38,0.4)}
+.loading{display:flex;justify-content:center;padding:64px;color:var(--text-dim)}
+.empty{text-align:center;padding:80px 32px}
+.toast{position:fixed;top:24px;right:24px;padding:16px 24px;border-radius:8px;color:#fff;font-weight:500;z-index:10000;transform:translateX(150%);transition:transform 0.4s;backdrop-filter:blur(12px)}
+.toast.show{transform:translateX(0)}
+.toast.success{background:rgba(34,197,94,0.9)}
+.toast.error{background:rgba(239,68,68,0.9)}
+@media(max-width:768px){.container{padding:100px 20px 60px}.page-title{font-size:1.75rem}.payment-method{flex-direction:column}}
+
+.user-menu{position:relative}
+.user-btn{padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.04);color:#F8FAFC;font-family:inherit;font-size:0.9375rem;font-weight:500;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:8px}
+.user-btn:hover{border-color:rgba(255,255,255,0.12);background:rgba(255,255,255,0.06)}
+.user-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#DC2626,#991B1B);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff}
+.user-dropdown{position:absolute;top:52px;right:0;background:#111827;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:8px;min-width:200px;display:none;backdrop-filter:blur(20px);box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);z-index:10001}
+.user-dropdown.show{display:block;animation:dropdownIn 0.2s ease}
+@keyframes dropdownIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.user-dropdown a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem;transition:all 0.3s}
+.user-dropdown a:hover{background:rgba(255,255,255,0.05);color:#F8FAFC}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<nav class="navbar"><div class="navbar-inner"><a href="/" class="brand"><div class="brand-icon">TV</div><div class="brand-name">TemplateVault</div></a><div class="nav-links" id="navLinks">
+<a href="/dashboard.html" class="nav-link">Dashboard</a>
+<a href="/cart.html" class="nav-link">Cart</a>
+<div class="user-menu" style="position:relative">
+<button class="user-btn" onclick="toggleUserMenu()" style="padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.04);color:#F8FAFC;font-family:inherit;font-size:0.9375rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px">
+<div class="user-avatar" style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#DC2626,#991B1B);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff">U</div>
+<span>User</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="user-dropdown" id="userDropdown" style="position:absolute;top:52px;right:0;background:#111827;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:8px;min-width:200px;display:none;backdrop-filter:blur(20px);box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);z-index:10001">
+<a href="/dashboard.html" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem">&#127968; Dashboard</a>
+<a href="/profile.html" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem">&#128100; Profile</a>
+<a href="/orders.html" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem">&#128230; My Orders</a>
+<a href="/settings.html" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem">&#9881; Settings</a>
+<div style="height:1px;background:rgba(255,255,255,0.06);margin:6px 0"></div>
+<a href="/admin.html" id="adminLink" style="display:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem">&#128736; Admin Panel</a>
+<a href="#" onclick="logout();return false" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#94A3B8;text-decoration:none;font-size:0.875rem">&#128682; Sign Out</a>
+</div>
+</div>
+</div></div></nav>
+<div class="container">
+<h1 class="page-title">Checkout</h1>
+<div id="checkout">
+<div id="summary"><div class="loading">Loading...</div></div>
+<div id="payment" style="display:none">
+<div class="checkout-card">
+<div class="card-title">Payment Method</div>
+<div class="payment-method">
+<button class="payment-option selected" onclick="selectPayment(this,'promptpay')"><span class="icon">&#128247;</span>PromptPay</button>
+</div>
+<div class="promptpay-details">
+<div class="qr-placeholder">QR Code Placeholder</div>
+<p style="color:var(--text-muted);font-size:0.875rem">Scan with your banking app</p>
+<div class="account-num">099-123-4567</div>
+<p style="color:var(--text-muted);font-size:0.875rem">Account Number</p>
+<button class="copy-btn" onclick="copyAccount()">Copy Number</button>
+</div>
+<button class="confirm-btn" id="confirmBtn" onclick="confirmPayment()">I Have Paid - Place Order</button>
+</div>
+</div>
+</div>
+<div id="success" style="display:none">
+<div class="success">
+<div class="success-icon">&#127881;</div>
+<div class="success-title">Thank You!</div>
+<div class="success-desc">Your order <strong id="orderNum"></strong> has been placed successfully.</div>
+<a href="/orders.html" class="btn-primary">View My Orders</a>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API_BASE='/api';
+const token=localStorage.getItem('tv_token');
+if(!token)location.href='/login.html';
+function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+(type||'error');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000)}
+function formatPrice(n){return '\u0e3f'+n.toLocaleString()}
+var selectedMethod='promptpay';
+function selectPayment(el,method){document.querySelectorAll('.payment-option').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');selectedMethod=method;}
+function copyAccount(){navigator.clipboard.writeText('0991234567').then(()=>showToast('Copied!','success')).catch(()=>showToast('099-123-4567','success'));}
+function loadSummary(){
+fetch(API_BASE+'/cart',{headers:{'Authorization':'Bearer '+token}}).then(r=>r.json()).then(items=>{
+const el=document.getElementById('summary');
+if(!items||!items.length){el.innerHTML='<div class="empty"><h2 style="font-size:1.5rem;margin-bottom:12px">Your cart is empty</h2><p style="color:var(--text-muted);margin-bottom:24px">Add some templates before checkout</p><a href="/" class="btn-primary">Browse Templates</a></div>';return;}
+var total=items.reduce((s,i)=>s+i.product_price*i.quantity,0);
+var html='<div class="checkout-card"><div class="card-title">Order Summary</div>';
+items.forEach(item=>{html+='<div class="summary-item"><span class="summary-name">'+item.product_name+' x'+item.quantity+'</span><span class="summary-price">'+formatPrice(item.product_price*item.quantity)+'</span></div>';});
+html+='<div class="summary-total"><span class="total-label">Total</span><span class="total-price">'+formatPrice(total)+'</span></div></div>';
+el.innerHTML=html;
+document.getElementById('payment').style.display='block';
+}).catch(()=>document.getElementById('summary').innerHTML='<div class="empty">Error loading cart</div>');
+}
+function confirmPayment(){
+const btn=document.getElementById('confirmBtn');
+btn.disabled=true;btn.textContent='Processing...';
+fetch(API_BASE+'/orders',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({payment_method:selectedMethod})}).then(r=>r.json()).then(res=>{
+if(res.error)throw new Error(res.error);
+document.getElementById('checkout').style.display='none';
+document.getElementById('success').style.display='block';
+document.getElementById('orderNum').textContent=res.order_number;
+showToast('Order placed successfully!','success');
+}).catch(e=>{showToast(e.message,'error');btn.disabled=false;btn.textContent='I Have Paid - Place Order';});
+}
+loadSummary();
+</script>
+<script>
+const API_BASE='/api';const token=localStorage.getItem('tv_token');
+function logout(){localStorage.removeItem('tv_token');localStorage.removeItem('tv_user');location.href='/';}
+function toggleUserMenu(){const d=document.getElementById('userDropdown');if(d)d.classList.toggle('show');}
+document.addEventListener('click',e=>{const d=document.getElementById('userDropdown');if(d&&!e.target.closest('.user-menu'))d.classList.remove('show');});
+function initUser(){const u=JSON.parse(localStorage.getItem('tv_user')||'{}');if(u.display_name){const btns=document.querySelectorAll('.user-btn span');btns.forEach(b=>{if(b)b.textContent=u.display_name});const avs=document.querySelectorAll('.user-avatar');avs.forEach(a=>{if(a)a.textContent=(u.display_name||u.username).charAt(0).toUpperCase()});if(u.role==='admin'){const al=document.getElementById('adminLink');if(al)al.style.display='flex';}}}
+initUser();
+</script></body>
+</html>
